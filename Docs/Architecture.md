@@ -11,9 +11,9 @@ The vehicle's name, autopilot on/off state and position are not copied.
 
 ## UI
 
-`UVSCPanel` (two vanilla `Widget_StandardButton`s) is added with an SML widget blueprint hook to `CanvasPanel_0` of
-`BPW_VehiclePathManager`, the route tab inside the vehicle menu (`Widget_VehicleTrunk`), at the right end of the
-"Current route" header. The tab's `mVehicleIdentifier` property tells which vehicle it is for.
+`UVSCPanel` (two vanilla `Widget_StandardButton`s) is added with an SML widget blueprint hook to `CanvasPanel_1` of
+`BPW_VehiclePathManager`, the route tab inside the vehicle menu (`Widget_VehicleTrunk`), in the top right corner of the map
+(`CanvasPanel_1`). The tab's `mVehicleIdentifier` property tells which vehicle it is for.
 
 The copied settings live in a client-side global, so they carry from one vehicle menu to the next, and survive until
 the game closes. They are not saved.
@@ -35,5 +35,6 @@ Both the server and the player need the mod (the paste is a remote call).
 
 ## Unverified assumptions
 
-- Calling `PopulateCurrentStations` / `UpdateCurrentRoute` on the route tab redraws its stop list after a paste.
+- The route tab redraws its stop list by itself when the route replicates. The mod no longer calls the tab's
+  `PopulateCurrentStations` / `UpdateCurrentRoute` (1.0.0 did, and a route of 9 stops became 17).
 - The autopilot copes with a route replaced while the vehicle is mid-trip, as it does for the vanilla stop edits.

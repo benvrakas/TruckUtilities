@@ -23,9 +23,6 @@ private:
 	// Returns the identifier of the vehicle whose route tab this is, or nullptr.
 	AFGWheeledVehicleIdentifier* GetIdentifier() const;
 
-	// Makes the route tab redraw its stop list from the vehicle's current route.
-	void RefreshRouteTab();
-
 	UFUNCTION()
 	void HandleCopy();
 

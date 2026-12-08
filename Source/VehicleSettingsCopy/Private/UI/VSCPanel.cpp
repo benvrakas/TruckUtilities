@@ -29,7 +29,6 @@ namespace
 	FClipboard GClipboard;
 
 	// Seconds after a paste when the route tab redraws, to catch the replicated route.
-	constexpr float RefreshDelays[] = { 0.4f, 1.2f };
 }
 
 TSharedRef<SWidget> UVSCPanel::RebuildWidget()
@@ -144,21 +143,7 @@ void UVSCPanel::HandlePaste()
 	UE_LOG(LogVehicleSettingsCopy, Log, TEXT("Paste: sending %d stops and fuel %s from %s to %s"), GClipboard.Route.Num(), *GetNameSafe(GClipboard.Fuel),
 		*GClipboard.SourceName, *Identifier->GetVehicleName().ToString());
 	RCO->Server_PasteSettings(Identifier, GClipboard.Route, GClipboard.Fuel);
-	if (UWorld* World = GetWorld())
-	{
-		for (const float Delay : RefreshDelays)
-		{
-			FTimerHandle Handle;
-			World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateWeakLambda(this, [this]() { RefreshRouteTab(); }), Delay, false);
-		}
-	}
 }
 
-void UVSCPanel::RefreshRouteTab()
-{
-	UUserWidget* Tab = VSCWidgetUtils::GetOwningUserWidget(this);
-	VSCWidgetUtils::CallBlueprintFunction(Tab, TEXT("PopulateCurrentStations"));
-	VSCWidgetUtils::CallBlueprintFunction(Tab, TEXT("UpdateCurrentRoute"));
-}
 
 #undef LOCTEXT_NAMESPACE

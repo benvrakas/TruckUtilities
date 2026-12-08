@@ -8,11 +8,10 @@
 namespace
 {
 	// Panel of the route tab the buttons go into.
-	const TCHAR* ParentPanelName = TEXT("CanvasPanel_0");
+	const TCHAR* ParentPanelName = TEXT("CanvasPanel_1");
 
-	// X of the buttons' right edge, at the right end of the "Current route" header, and Y of their centre.
-	constexpr float HeaderRight = 596.f;
-	constexpr float HeaderCentre = 22.f;
+	// Distance of the buttons from the top right corner of the map.
+	constexpr float MapMargin = 10.f;
 }
 
 void VSCUIHooks::Register(UObject* Outer, TArray<UWidgetBlueprintHookData*>& OutHooks)
@@ -39,9 +38,9 @@ void VSCUIHooks::Register(UObject* Outer, TArray<UWidgetBlueprintHookData*>& Out
 	Hook->ParentWidgetType = EWidgetBlueprintHookParentType::Direct;
 
 	UWidgetBlueprintHookSlot_Canvas* Slot = NewObject<UWidgetBlueprintHookSlot_Canvas>(Outer);
-	Slot->LayoutData.Anchors = FAnchors(0.f, 0.f, 0.f, 0.f);
-	Slot->LayoutData.Alignment = FVector2D(1.f, 0.5f);
-	Slot->LayoutData.Offsets = FMargin(HeaderRight, HeaderCentre, 0.f, 0.f);
+	Slot->LayoutData.Anchors = FAnchors(1.f, 0.f, 1.f, 0.f);
+	Slot->LayoutData.Alignment = FVector2D(1.f, 0.f);
+	Slot->LayoutData.Offsets = FMargin(-MapMargin, MapMargin, 0.f, 0.f);
 	Slot->bAutoSize = true;
 	Slot->ZOrder = 10;
 	Hook->SlotConfiguration = Slot;
