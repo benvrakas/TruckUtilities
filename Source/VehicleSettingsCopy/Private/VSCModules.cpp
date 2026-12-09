@@ -18,3 +18,9 @@ void UVSCGameInstanceModule::DispatchLifecycleEvent(ELifecyclePhase Phase)
 	}
 	Super::DispatchLifecycleEvent(Phase);
 }
+
+UVSCGameWorldModule::UVSCGameWorldModule()
+{
+	bRootModule = true;
+	mChatCommands.Add(AVSCChatCommand::StaticClass());
+}

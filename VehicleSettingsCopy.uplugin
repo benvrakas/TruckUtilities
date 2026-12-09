@@ -1,8 +1,8 @@
 {
 	"FileVersion": 3,
 	"Version": 1,
-	"VersionName": "1.0.1",
-	"SemVersion": "1.0.1",
+	"VersionName": "1.0.2",
+	"SemVersion": "1.0.2",
 	"GameVersion": ">=520140",
 	"FriendlyName": "Vehicle Settings Copy",
 	"Description": "Copy a truck's, tractor's or explorer's timetable stops and fuel type, and paste them onto another vehicle. Pasting fills the fuel slot from your inventory.",

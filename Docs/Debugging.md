@@ -14,6 +14,8 @@ Server:
 - `Paste by <player> onto <vehicle>: K of N stops kept, fuel X, M moved. <message>`.
 - `Paste ... rejected: ... has no vehicle`.
 
+- `/refuel <fuel>` logs `/refuel <fuel>: N vehicles, ...` on the server.
+
 ## Test checklist
 
 1. Truck A with 3 stops and coal in the fuel slot. Open its menu, Route tab, press Copy ("Copied 3 stops...").
@@ -24,3 +26,4 @@ Server:
 5. Same on a tractor and an explorer; paste a truck route onto a tractor on a different network (stops dropped).
 6. Paste while B is driving its route.
 7. As a client on a dedicated server.
+8. `/refuel Coal` with coal in your inventory: every vehicle's slot fills, the chat reply gives the counts; with too little coal it says you ran out.

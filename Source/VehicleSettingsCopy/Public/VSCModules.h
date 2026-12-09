@@ -21,3 +21,13 @@ private:
 	UPROPERTY()
 	TArray<TObjectPtr<UWidgetBlueprintHookData>> mWidgetHooks;
 };
+
+// Vehicle Settings Copy's root game world module; registers the /refuel chat command.
+UCLASS()
+class VEHICLESETTINGSCOPY_API UVSCGameWorldModule : public UGameWorldModule
+{
+	GENERATED_BODY()
+
+public:
+	UVSCGameWorldModule();
+};

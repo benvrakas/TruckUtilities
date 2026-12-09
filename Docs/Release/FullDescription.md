@@ -20,6 +20,12 @@ The vehicle's name and whether its autopilot is on are not copied.
 A message tells you what was pasted. Stops that don't exist on the target's path network are skipped (a truck route
 pasted onto a tractor on a separate road, for example).
 
+### Refuel everything
+
+The chat command `/refuel <fuel>` (for example `/refuel Coal`) fills the fuel slot of every truck, tractor and explorer in
+the world with that fuel, taking it from your inventory until you run out. The fuel name is matched against what you
+carry.
+
 ### Who needs it
 
 Both the server (or host) and the players who use the buttons.

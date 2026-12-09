@@ -1,3 +1,7 @@
+# 1.0.2
+
+- New chat command `/refuel <fuel>`, for example `/refuel Coal`: tops up the fuel slot of every truck, tractor and explorer in the world from your inventory, until you run out.
+
 # 1.0.1
 
 - Fixed paste adding extra stops (a route of 9 became 17).
