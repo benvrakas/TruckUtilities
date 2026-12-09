@@ -2,16 +2,16 @@
 
 #include "CoreMinimal.h"
 #include "Command/ChatCommandInstance.h"
-#include "VSCChatCommand.generated.h"
+#include "TUChatCommand.generated.h"
 
 // /refuel <fuel>: fills the fuel slot of every truck, tractor and explorer in the world with the named fuel, taking it from the player's inventory.
 UCLASS()
-class VEHICLESETTINGSCOPY_API AVSCChatCommand : public AChatCommandInstance
+class TRUCKUTILITIES_API ATUChatCommand : public AChatCommandInstance
 {
 	GENERATED_BODY()
 
 public:
-	AVSCChatCommand();
+	ATUChatCommand();
 
 	virtual EExecutionStatus ExecuteCommand_Implementation(UCommandSender* Sender, const TArray<FString>& Arguments, const FString& Label) override;
 };

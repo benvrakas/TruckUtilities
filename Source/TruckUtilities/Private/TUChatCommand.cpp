@@ -1,6 +1,6 @@
-#include "VSCChatCommand.h"
-#include "VehicleSettingsCopy.h"
-#include "VSCFuel.h"
+#include "TUChatCommand.h"
+#include "TruckUtilities.h"
+#include "TUFuel.h"
 #include "Command/CommandSender.h"
 #include "EngineUtils.h"
 #include "FGCharacterPlayer.h"
@@ -52,15 +52,15 @@ namespace
 	}
 }
 
-AVSCChatCommand::AVSCChatCommand()
+ATUChatCommand::ATUChatCommand()
 {
 	CommandName = TEXT("refuel");
 	MinNumberOfArguments = 1;
 	bOnlyUsableByPlayer = true;
-	Usage = NSLOCTEXT("VehicleSettingsCopy", "RefuelUsage", "/refuel <fuel name>   (fills every truck, tractor and explorer's fuel slot from your inventory; e.g. /refuel Coal)");
+	Usage = NSLOCTEXT("TruckUtilities", "RefuelUsage", "/refuel <fuel name>   (fills every truck, tractor and explorer's fuel slot from your inventory; e.g. /refuel Coal)");
 }
 
-EExecutionStatus AVSCChatCommand::ExecuteCommand_Implementation(UCommandSender* Sender, const TArray<FString>& Arguments, const FString& Label)
+EExecutionStatus ATUChatCommand::ExecuteCommand_Implementation(UCommandSender* Sender, const TArray<FString>& Arguments, const FString& Label)
 {
 	AFGPlayerController* Controller = Sender ? Sender->GetPlayer() : nullptr;
 	const AFGCharacterPlayer* Player = Controller ? Cast<AFGCharacterPlayer>(Controller->GetControlledCharacter()) : nullptr;
@@ -103,12 +103,12 @@ EExecutionStatus AVSCChatCommand::ExecuteCommand_Implementation(UCommandSender* 
 			continue;
 		}
 		FText Outcome;
-		const int32 Added = VSCFuel::FillFuelSlot(Fuel, Inventory, FuelClass, Outcome);
+		const int32 Added = TUFuel::FillFuelSlot(Fuel, Inventory, FuelClass, Outcome);
 		Added > 0 ? ++Refuelled : ++AlreadyFull;
 		Items += Added;
 	}
 	const FString Name = UFGItemDescriptor::GetItemName(FuelClass).ToString();
-	UE_LOG(LogVehicleSettingsCopy, Log, TEXT("/refuel %s: %d vehicles, %d refuelled with %d items, %d already full, %d can't use it, out of fuel %d"),
+	UE_LOG(LogTruckUtilities, Log, TEXT("/refuel %s: %d vehicles, %d refuelled with %d items, %d already full, %d can't use it, out of fuel %d"),
 		*Name, Total, Refuelled, Items, AlreadyFull, Refused, bOutOfFuel);
 	Sender->SendChatMessage(FString::Printf(TEXT("Refuel with %s: %d of %d vehicles refuelled (%d items used), %d already full%s%s."), *Name, Refuelled, Total, Items, AlreadyFull,
 		Refused > 0 ? *FString::Printf(TEXT(", %d can't use it"), Refused) : TEXT(""),

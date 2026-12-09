@@ -1,7 +1,7 @@
-#include "UI/VSCPanel.h"
-#include "VehicleSettingsCopy.h"
-#include "VSCRemoteCallObject.h"
-#include "UI/VSCWidgetUtils.h"
+#include "UI/TUPanel.h"
+#include "TruckUtilities.h"
+#include "TURemoteCallObject.h"
+#include "UI/TUWidgetUtils.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/Button.h"
 #include "Components/HorizontalBox.h"
@@ -14,7 +14,7 @@
 #include "WheeledVehicles/FGWheeledVehicle.h"
 #include "WheeledVehicles/FGWheeledVehicleIdentifier.h"
 
-#define LOCTEXT_NAMESPACE "VehicleSettingsCopy"
+#define LOCTEXT_NAMESPACE "TruckUtilities"
 
 namespace
 {
@@ -31,13 +31,13 @@ namespace
 	// Seconds after a paste when the route tab redraws, to catch the replicated route.
 }
 
-TSharedRef<SWidget> UVSCPanel::RebuildWidget()
+TSharedRef<SWidget> UTUPanel::RebuildWidget()
 {
 	BuildTree();
 	return Super::RebuildWidget();
 }
 
-void UVSCPanel::BuildTree()
+void UTUPanel::BuildTree()
 {
 	if (!WidgetTree)
 	{
@@ -50,8 +50,8 @@ void UVSCPanel::BuildTree()
 	mRoot = WidgetTree->ConstructWidget<UHorizontalBox>(UHorizontalBox::StaticClass());
 	WidgetTree->RootWidget = mRoot;
 
-	mCopyButton = VSCWidgetUtils::CreateStandardButton(WidgetTree, LOCTEXT("Copy", "Copy"));
-	mPasteButton = VSCWidgetUtils::CreateStandardButton(WidgetTree, LOCTEXT("Paste", "Paste"));
+	mCopyButton = TUWidgetUtils::CreateStandardButton(WidgetTree, LOCTEXT("Copy", "Copy"));
+	mPasteButton = TUWidgetUtils::CreateStandardButton(WidgetTree, LOCTEXT("Paste", "Paste"));
 	for (UUserWidget* Button : { mCopyButton.Get(), mPasteButton.Get() })
 	{
 		if (Button)
@@ -64,36 +64,36 @@ void UVSCPanel::BuildTree()
 	}
 }
 
-void UVSCPanel::NativeConstruct()
+void UTUPanel::NativeConstruct()
 {
 	Super::NativeConstruct();
-	UButton* CopyInner = VSCWidgetUtils::GetInnerButton(mCopyButton);
-	UButton* PasteInner = VSCWidgetUtils::GetInnerButton(mPasteButton);
+	UButton* CopyInner = TUWidgetUtils::GetInnerButton(mCopyButton);
+	UButton* PasteInner = TUWidgetUtils::GetInnerButton(mPasteButton);
 	if (CopyInner && PasteInner)
 	{
-		CopyInner->OnClicked.AddUniqueDynamic(this, &UVSCPanel::HandleCopy);
-		PasteInner->OnClicked.AddUniqueDynamic(this, &UVSCPanel::HandlePaste);
+		CopyInner->OnClicked.AddUniqueDynamic(this, &UTUPanel::HandleCopy);
+		PasteInner->OnClicked.AddUniqueDynamic(this, &UTUPanel::HandlePaste);
 	}
 	else
 	{
-		UE_LOG(LogVehicleSettingsCopy, Warning, TEXT("Vanilla standard button has no mButton; Copy/Paste clicks won't work"));
+		UE_LOG(LogTruckUtilities, Warning, TEXT("Vanilla standard button has no mButton; Copy/Paste clicks won't work"));
 	}
-	UE_LOG(LogVehicleSettingsCopy, Log, TEXT("Copy/Paste panel shown for %s"), *GetNameSafe(GetIdentifier()));
+	UE_LOG(LogTruckUtilities, Log, TEXT("Copy/Paste panel shown for %s"), *GetNameSafe(GetIdentifier()));
 }
 
-AFGWheeledVehicleIdentifier* UVSCPanel::GetIdentifier() const
+AFGWheeledVehicleIdentifier* UTUPanel::GetIdentifier() const
 {
-	return Cast<AFGWheeledVehicleIdentifier>(VSCWidgetUtils::GetObjectProperty(VSCWidgetUtils::GetOwningUserWidget(this), TEXT("mVehicleIdentifier")));
+	return Cast<AFGWheeledVehicleIdentifier>(TUWidgetUtils::GetObjectProperty(TUWidgetUtils::GetOwningUserWidget(this), TEXT("mVehicleIdentifier")));
 }
 
-void UVSCPanel::HandleCopy()
+void UTUPanel::HandleCopy()
 {
 	AFGWheeledVehicleIdentifier* Identifier = GetIdentifier();
 	AFGWheeledVehicle* Vehicle = Identifier ? Identifier->GetOwnerVehicle() : nullptr;
 	if (!Identifier || !Vehicle)
 	{
-		UE_LOG(LogVehicleSettingsCopy, Warning, TEXT("Copy: no vehicle identifier on the route tab (%s)"), *GetNameSafe(Identifier));
-		UVSCRemoteCallObject::ShowNotification(GetOwningPlayer<AFGPlayerController>(), LOCTEXT("CopyNoVehicle", "Nothing to copy: the vehicle isn't loaded."));
+		UE_LOG(LogTruckUtilities, Warning, TEXT("Copy: no vehicle identifier on the route tab (%s)"), *GetNameSafe(Identifier));
+		UTURemoteCallObject::ShowNotification(GetOwningPlayer<AFGPlayerController>(), LOCTEXT("CopyNoVehicle", "Nothing to copy: the vehicle isn't loaded."));
 		return;
 	}
 	FClipboard Copied;
@@ -115,32 +115,32 @@ void UVSCPanel::HandleCopy()
 	GClipboard = Copied;
 
 	const FText FuelName = Copied.Fuel ? UFGItemDescriptor::GetItemName(Copied.Fuel) : LOCTEXT("NoFuel", "no fuel");
-	UE_LOG(LogVehicleSettingsCopy, Log, TEXT("Copied %d stops and fuel %s from %s"), Copied.Route.Num(), *GetNameSafe(Copied.Fuel), *Copied.SourceName);
-	UVSCRemoteCallObject::ShowNotification(GetOwningPlayer<AFGPlayerController>(),
+	UE_LOG(LogTruckUtilities, Log, TEXT("Copied %d stops and fuel %s from %s"), Copied.Route.Num(), *GetNameSafe(Copied.Fuel), *Copied.SourceName);
+	UTURemoteCallObject::ShowNotification(GetOwningPlayer<AFGPlayerController>(),
 		FText::Format(LOCTEXT("Copied", "Copied {0} stops and fuel ({1})."), Copied.Route.Num(), FuelName));
 }
 
-void UVSCPanel::HandlePaste()
+void UTUPanel::HandlePaste()
 {
 	AFGPlayerController* Controller = GetOwningPlayer<AFGPlayerController>();
 	AFGWheeledVehicleIdentifier* Identifier = GetIdentifier();
 	if (!GClipboard.bValid)
 	{
-		UVSCRemoteCallObject::ShowNotification(Controller, LOCTEXT("NothingCopied", "Nothing copied yet. Open a vehicle and press Copy first."));
+		UTURemoteCallObject::ShowNotification(Controller, LOCTEXT("NothingCopied", "Nothing copied yet. Open a vehicle and press Copy first."));
 		return;
 	}
 	if (!Identifier)
 	{
-		UE_LOG(LogVehicleSettingsCopy, Warning, TEXT("Paste: no vehicle identifier on the route tab"));
+		UE_LOG(LogTruckUtilities, Warning, TEXT("Paste: no vehicle identifier on the route tab"));
 		return;
 	}
-	UVSCRemoteCallObject* RCO = UVSCRemoteCallObject::GetLocal(this);
+	UTURemoteCallObject* RCO = UTURemoteCallObject::GetLocal(this);
 	if (!RCO)
 	{
-		UVSCRemoteCallObject::ShowNotification(Controller, LOCTEXT("PasteNoServerMod", "Paste isn't available: the server doesn't have Vehicle Settings Copy."));
+		UTURemoteCallObject::ShowNotification(Controller, LOCTEXT("PasteNoServerMod", "Paste isn't available: the server doesn't have Truck Utilities."));
 		return;
 	}
-	UE_LOG(LogVehicleSettingsCopy, Log, TEXT("Paste: sending %d stops and fuel %s from %s to %s"), GClipboard.Route.Num(), *GetNameSafe(GClipboard.Fuel),
+	UE_LOG(LogTruckUtilities, Log, TEXT("Paste: sending %d stops and fuel %s from %s to %s"), GClipboard.Route.Num(), *GetNameSafe(GClipboard.Fuel),
 		*GClipboard.SourceName, *Identifier->GetVehicleName().ToString());
 	RCO->Server_PasteSettings(Identifier, GClipboard.Route, GClipboard.Fuel);
 }

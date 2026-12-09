@@ -2,9 +2,9 @@ using UnrealBuildTool;
 using System.IO;
 using System;
 
-public class VehicleSettingsCopy : ModuleRules
+public class TruckUtilities : ModuleRules
 {
-	public VehicleSettingsCopy(ReadOnlyTargetRules Target) : base(Target)
+	public TruckUtilities(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		CppStandard = CppStandardVersion.Cpp20;

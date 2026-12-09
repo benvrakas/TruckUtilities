@@ -1,4 +1,4 @@
-"""Draws the Vehicle Settings Copy icon: a truck whose settings sheet is copied onto a second sheet.
+"""Draws the Truck Utilities icon: a truck whose settings sheet is copied onto a second sheet.
 
   python Tools/make_icon.py
 

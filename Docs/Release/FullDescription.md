@@ -1,4 +1,4 @@
-## Vehicle Settings Copy
+## Truck Utilities
 
 Setting up a fleet of trucks means adding the same stops and the same fuel to each one. This mod adds **Copy** and
 **Paste** buttons to the route tab of a truck, tractor or explorer, so you set up one and copy it to the rest.
@@ -32,5 +32,5 @@ Both the server (or host) and the players who use the buttons.
 
 ### Source
 
-[github.com/benvrakas/VehicleSettingsCopy](https://github.com/benvrakas/VehicleSettingsCopy). Bug reports and
-questions go to its [issues](https://github.com/benvrakas/VehicleSettingsCopy/issues).
+[github.com/benvrakas/TruckUtilities](https://github.com/benvrakas/TruckUtilities). Bug reports and
+questions go to its [issues](https://github.com/benvrakas/TruckUtilities/issues).

@@ -1,12 +1,12 @@
-<!-- ficsit.app page texts for Vehicle Settings Copy (VehicleSettingsCopy). -->
+<!-- ficsit.app page texts for Truck Utilities (TruckUtilities). -->
 
 # Name
 
-Vehicle Settings Copy
+Truck Utilities
 
 # Mod reference
 
-VehicleSettingsCopy
+TruckUtilities
 
 # SHORT DESCRIPTION
 
@@ -18,7 +18,7 @@ See `FullDescription.md`.
 
 # SOURCE
 
-https://github.com/benvrakas/VehicleSettingsCopy
+https://github.com/benvrakas/TruckUtilities
 
 # NETWORK ACTIVITY TRANSPARENCY
 

@@ -1,7 +1,7 @@
-#include "UI/VSCUIHooks.h"
-#include "VehicleSettingsCopy.h"
-#include "UI/VSCPanel.h"
-#include "UI/VSCWidgetUtils.h"
+#include "UI/TUUIHooks.h"
+#include "TruckUtilities.h"
+#include "UI/TUPanel.h"
+#include "UI/TUWidgetUtils.h"
 #include "Engine/Engine.h"
 #include "Patching/WidgetBlueprintHookManager.h"
 
@@ -14,26 +14,26 @@ namespace
 	constexpr float MapMargin = 10.f;
 }
 
-void VSCUIHooks::Register(UObject* Outer, TArray<UWidgetBlueprintHookData*>& OutHooks)
+void TUUIHooks::Register(UObject* Outer, TArray<UWidgetBlueprintHookData*>& OutHooks)
 {
 #if WITH_EDITOR
-	UE_LOG(LogVehicleSettingsCopy, Log, TEXT("Editor build: UI hooks not registered"));
+	UE_LOG(LogTruckUtilities, Log, TEXT("Editor build: UI hooks not registered"));
 #else
 	if (IsRunningDedicatedServer())
 	{
-		UE_LOG(LogVehicleSettingsCopy, Log, TEXT("Dedicated server: UI hooks not registered"));
+		UE_LOG(LogTruckUtilities, Log, TEXT("Dedicated server: UI hooks not registered"));
 		return;
 	}
 	UWidgetBlueprintHookManager* Manager = GEngine ? GEngine->GetEngineSubsystem<UWidgetBlueprintHookManager>() : nullptr;
 	if (!Manager)
 	{
-		UE_LOG(LogVehicleSettingsCopy, Error, TEXT("SML widget hook manager missing; no UI"));
+		UE_LOG(LogTruckUtilities, Error, TEXT("SML widget hook manager missing; no UI"));
 		return;
 	}
 	UWidgetBlueprintHookData* Hook = NewObject<UWidgetBlueprintHookData>(Outer);
-	Hook->WidgetClass = TSoftClassPtr<UUserWidget>(FSoftObjectPath(VSCWidgetUtils::PathManagerClass));
-	Hook->NewWidgetClass = UVSCPanel::StaticClass();
-	Hook->NewWidgetName = TEXT("VSC_Panel");
+	Hook->WidgetClass = TSoftClassPtr<UUserWidget>(FSoftObjectPath(TUWidgetUtils::PathManagerClass));
+	Hook->NewWidgetClass = UTUPanel::StaticClass();
+	Hook->NewWidgetName = TEXT("TU_Panel");
 	Hook->ParentWidgetName = ParentPanelName;
 	Hook->ParentWidgetType = EWidgetBlueprintHookParentType::Direct;
 
@@ -47,16 +47,16 @@ void VSCUIHooks::Register(UObject* Outer, TArray<UWidgetBlueprintHookData*>& Out
 
 	if (!Hook->WidgetClass.LoadSynchronous())
 	{
-		UE_LOG(LogVehicleSettingsCopy, Error, TEXT("UI hook: vanilla widget %s not found"), VSCWidgetUtils::PathManagerClass);
+		UE_LOG(LogTruckUtilities, Error, TEXT("UI hook: vanilla widget %s not found"), TUWidgetUtils::PathManagerClass);
 		return;
 	}
 	if (!Hook->ResolveParentWidgetOnArchetype())
 	{
-		UE_LOG(LogVehicleSettingsCopy, Error, TEXT("UI hook: panel %s not found in %s"), ParentPanelName, VSCWidgetUtils::PathManagerClass);
+		UE_LOG(LogTruckUtilities, Error, TEXT("UI hook: panel %s not found in %s"), ParentPanelName, TUWidgetUtils::PathManagerClass);
 		return;
 	}
 	Manager->RegisterWidgetBlueprintHook(Hook);
 	OutHooks.Add(Hook);
-	UE_LOG(LogVehicleSettingsCopy, Log, TEXT("UI hook added to %s in %s"), ParentPanelName, VSCWidgetUtils::PathManagerClass);
+	UE_LOG(LogTruckUtilities, Log, TEXT("UI hook added to %s in %s"), ParentPanelName, TUWidgetUtils::PathManagerClass);
 #endif
 }

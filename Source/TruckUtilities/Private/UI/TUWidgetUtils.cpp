@@ -1,23 +1,23 @@
-#include "UI/VSCWidgetUtils.h"
-#include "VehicleSettingsCopy.h"
+#include "UI/TUWidgetUtils.h"
+#include "TruckUtilities.h"
 #include "Blueprint/UserWidget.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/Button.h"
 #include "Components/TextBlock.h"
 #include "UObject/UnrealType.h"
 
-namespace VSCWidgetUtils
+namespace TUWidgetUtils
 {
 	const TCHAR* StandardButtonClass = TEXT("/Game/FactoryGame/Interface/UI/InGame/-Shared/Widget_StandardButton.Widget_StandardButton_C");
 	const TCHAR* PathManagerClass = TEXT("/Game/FactoryGame/Buildable/Vehicle/BPW_VehiclePathManager.BPW_VehiclePathManager_C");
 }
 
-UUserWidget* VSCWidgetUtils::CreateStandardButton(UWidgetTree* Tree, const FText& Text)
+UUserWidget* TUWidgetUtils::CreateStandardButton(UWidgetTree* Tree, const FText& Text)
 {
 	UClass* Class = Tree ? LoadClass<UUserWidget>(nullptr, StandardButtonClass) : nullptr;
 	if (!Class)
 	{
-		UE_LOG(LogVehicleSettingsCopy, Warning, TEXT("Vanilla button class %s not found"), StandardButtonClass);
+		UE_LOG(LogTruckUtilities, Warning, TEXT("Vanilla button class %s not found"), StandardButtonClass);
 		return nullptr;
 	}
 	UUserWidget* Button = Tree->ConstructWidget<UUserWidget>(Class);
@@ -28,7 +28,7 @@ UUserWidget* VSCWidgetUtils::CreateStandardButton(UWidgetTree* Tree, const FText
 	return Button;
 }
 
-bool VSCWidgetUtils::SetWidgetText(UUserWidget* Widget, const FText& Text)
+bool TUWidgetUtils::SetWidgetText(UUserWidget* Widget, const FText& Text)
 {
 	UFunction* Function = Widget ? Widget->FindFunction(TEXT("SetText")) : nullptr;
 	if (Function)
@@ -64,22 +64,22 @@ bool VSCWidgetUtils::SetWidgetText(UUserWidget* Widget, const FText& Text)
 		TextObject->SetText(Text);
 		return true;
 	}
-	UE_LOG(LogVehicleSettingsCopy, Warning, TEXT("%s has no SetText; text \"%s\" not shown"), *GetNameSafe(Widget), *Text.ToString());
+	UE_LOG(LogTruckUtilities, Warning, TEXT("%s has no SetText; text \"%s\" not shown"), *GetNameSafe(Widget), *Text.ToString());
 	return false;
 }
 
-UButton* VSCWidgetUtils::GetInnerButton(UUserWidget* StandardButton)
+UButton* TUWidgetUtils::GetInnerButton(UUserWidget* StandardButton)
 {
 	return Cast<UButton>(GetObjectProperty(StandardButton, TEXT("mButton")));
 }
 
-UObject* VSCWidgetUtils::GetObjectProperty(const UObject* Owner, FName PropertyName)
+UObject* TUWidgetUtils::GetObjectProperty(const UObject* Owner, FName PropertyName)
 {
 	FObjectPropertyBase* Property = Owner ? FindFProperty<FObjectPropertyBase>(Owner->GetClass(), PropertyName) : nullptr;
 	return Property ? Property->GetObjectPropertyValue_InContainer(Owner) : nullptr;
 }
 
-UUserWidget* VSCWidgetUtils::GetOwningUserWidget(const UWidget* Widget)
+UUserWidget* TUWidgetUtils::GetOwningUserWidget(const UWidget* Widget)
 {
 	for (UObject* Outer = Widget ? Widget->GetOuter() : nullptr; Outer; Outer = Outer->GetOuter())
 	{
@@ -91,12 +91,12 @@ UUserWidget* VSCWidgetUtils::GetOwningUserWidget(const UWidget* Widget)
 	return nullptr;
 }
 
-bool VSCWidgetUtils::CallBlueprintFunction(UObject* Object, FName FunctionName)
+bool TUWidgetUtils::CallBlueprintFunction(UObject* Object, FName FunctionName)
 {
 	UFunction* Function = Object ? Object->FindFunction(FunctionName) : nullptr;
 	if (!Function || Function->ParmsSize > 0)
 	{
-		UE_LOG(LogVehicleSettingsCopy, Warning, TEXT("%s has no parameterless function %s"), *GetNameSafe(Object), *FunctionName.ToString());
+		UE_LOG(LogTruckUtilities, Warning, TEXT("%s has no parameterless function %s"), *GetNameSafe(Object), *FunctionName.ToString());
 		return false;
 	}
 	Object->ProcessEvent(Function, nullptr);

@@ -8,7 +8,7 @@ class UWidget;
 class UWidgetTree;
 
 // Helpers for building UI from the game's own Blueprint widgets, which C++ can only reach through reflection.
-namespace VSCWidgetUtils
+namespace TUWidgetUtils
 {
 	// Class path of the vanilla standard button.
 	extern const TCHAR* StandardButtonClass;

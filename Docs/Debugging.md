@@ -1,6 +1,6 @@
-# Debugging Vehicle Settings Copy
+# Debugging Truck Utilities
 
-Log category `LogVehicleSettingsCopy` in `%LOCALAPPDATA%\FactoryGame\Saved\Logs\FactoryGame.log` (client) and the
+Log category `LogTruckUtilities` in `%LOCALAPPDATA%\FactoryGame\Saved\Logs\FactoryGame.log` (client) and the
 server's `FactoryGame/Saved/Logs/FactoryGame.log`.
 
 Client:

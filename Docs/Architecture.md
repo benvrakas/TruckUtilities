@@ -11,7 +11,7 @@ The vehicle's name, autopilot on/off state and position are not copied.
 
 ## UI
 
-`UVSCPanel` (two vanilla `Widget_StandardButton`s) is added with an SML widget blueprint hook to `CanvasPanel_1` of
+`UTUPanel` (two vanilla `Widget_StandardButton`s) is added with an SML widget blueprint hook to `CanvasPanel_1` of
 `BPW_VehiclePathManager`, the route tab inside the vehicle menu (`Widget_VehicleTrunk`), in the top right corner of the map
 (`CanvasPanel_1`). The tab's `mVehicleIdentifier` property tells which vehicle it is for.
 
@@ -20,7 +20,7 @@ the game closes. They are not saved.
 
 ## Paste
 
-The client calls `UVSCRemoteCallObject::Server_PasteSettings(identifier, route, fuelClass)`. On the server:
+The client calls `UTURemoteCallObject::Server_PasteSettings(identifier, route, fuelClass)`. On the server:
 
 1. `SetVehicleRoute`, then `SanitizeVehicleRoute`, which drops stops that don't exist on the vehicle's path network
    (for example pasting a truck route onto a tractor on a separate network). The message says how many were kept.

@@ -1,6 +1,6 @@
-#include "VSCRemoteCallObject.h"
-#include "VehicleSettingsCopy.h"
-#include "VSCFuel.h"
+#include "TURemoteCallObject.h"
+#include "TruckUtilities.h"
+#include "TUFuel.h"
 #include "FGCharacterPlayer.h"
 #include "FGInventoryComponent.h"
 #include "FGPlayerController.h"
@@ -12,7 +12,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Net/UnrealNetwork.h"
 
-#define LOCTEXT_NAMESPACE "VehicleSettingsCopy"
+#define LOCTEXT_NAMESPACE "TruckUtilities"
 
 namespace
 {
@@ -21,29 +21,29 @@ namespace
 
 }
 
-void UVSCRemoteCallObject::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+void UTURemoteCallObject::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
-	DOREPLIFETIME(UVSCRemoteCallObject, mForceNetField_UVSCRemoteCallObject);
+	DOREPLIFETIME(UTURemoteCallObject, mForceNetField_UTURemoteCallObject);
 }
 
-UVSCRemoteCallObject* UVSCRemoteCallObject::GetLocal(const UObject* WorldContext)
+UTURemoteCallObject* UTURemoteCallObject::GetLocal(const UObject* WorldContext)
 {
 	AFGPlayerController* Controller = WorldContext ? Cast<AFGPlayerController>(UGameplayStatics::GetPlayerController(WorldContext, 0)) : nullptr;
 	if (!Controller)
 	{
-		UE_LOG(LogVehicleSettingsCopy, Warning, TEXT("No local player controller to send the paste through"));
+		UE_LOG(LogTruckUtilities, Warning, TEXT("No local player controller to send the paste through"));
 		return nullptr;
 	}
-	UVSCRemoteCallObject* RCO = Controller->GetRemoteCallObjectOfClass<UVSCRemoteCallObject>();
+	UTURemoteCallObject* RCO = Controller->GetRemoteCallObjectOfClass<UTURemoteCallObject>();
 	if (!RCO)
 	{
-		UE_LOG(LogVehicleSettingsCopy, Warning, TEXT("Remote call object not registered on the local player (is the mod installed on the server?)"));
+		UE_LOG(LogTruckUtilities, Warning, TEXT("Remote call object not registered on the local player (is the mod installed on the server?)"));
 	}
 	return RCO;
 }
 
-void UVSCRemoteCallObject::ShowNotification(const AFGPlayerController* Controller, const FText& Message)
+void UTURemoteCallObject::ShowNotification(const AFGPlayerController* Controller, const FText& Message)
 {
 	if (UFGGameUI* UI = Controller ? Controller->GetGameUI() : nullptr)
 	{
@@ -51,16 +51,16 @@ void UVSCRemoteCallObject::ShowNotification(const AFGPlayerController* Controlle
 	}
 	else
 	{
-		UE_LOG(LogVehicleSettingsCopy, Warning, TEXT("No game UI to show: %s"), *Message.ToString());
+		UE_LOG(LogTruckUtilities, Warning, TEXT("No game UI to show: %s"), *Message.ToString());
 	}
 }
 
-bool UVSCRemoteCallObject::Server_PasteSettings_Validate(AFGWheeledVehicleIdentifier* Identifier, const TArray<FGuid>& Route, TSubclassOf<UFGItemDescriptor> FuelClass)
+bool UTURemoteCallObject::Server_PasteSettings_Validate(AFGWheeledVehicleIdentifier* Identifier, const TArray<FGuid>& Route, TSubclassOf<UFGItemDescriptor> FuelClass)
 {
 	return Route.Num() <= MaxStops;
 }
 
-void UVSCRemoteCallObject::Server_PasteSettings_Implementation(AFGWheeledVehicleIdentifier* Identifier, const TArray<FGuid>& Route, TSubclassOf<UFGItemDescriptor> FuelClass)
+void UTURemoteCallObject::Server_PasteSettings_Implementation(AFGWheeledVehicleIdentifier* Identifier, const TArray<FGuid>& Route, TSubclassOf<UFGItemDescriptor> FuelClass)
 {
 	AFGPlayerController* Controller = GetOwnerPlayerController();
 	const APlayerState* State = Controller ? Controller->GetPlayerState<APlayerState>() : nullptr;
@@ -68,7 +68,7 @@ void UVSCRemoteCallObject::Server_PasteSettings_Implementation(AFGWheeledVehicle
 	AFGWheeledVehicle* Vehicle = Identifier ? Identifier->GetOwnerVehicle() : nullptr;
 	if (!Vehicle)
 	{
-		UE_LOG(LogVehicleSettingsCopy, Warning, TEXT("Paste from %s rejected: %s has no vehicle"), *PlayerName, *GetNameSafe(Identifier));
+		UE_LOG(LogTruckUtilities, Warning, TEXT("Paste from %s rejected: %s has no vehicle"), *PlayerName, *GetNameSafe(Identifier));
 		Client_Notify(LOCTEXT("NoVehicle", "Paste failed: the vehicle isn't loaded."));
 		return;
 	}
@@ -87,7 +87,7 @@ void UVSCRemoteCallObject::Server_PasteSettings_Implementation(AFGWheeledVehicle
 		UFGInventoryComponent* FuelInventory = Vehicle->GetFuelInventory();
 		if (PlayerInventory && FuelInventory)
 		{
-			FuelAdded = VSCFuel::FillFuelSlot(FuelInventory, PlayerInventory, FuelClass, FuelText);
+			FuelAdded = TUFuel::FillFuelSlot(FuelInventory, PlayerInventory, FuelClass, FuelText);
 		}
 		else
 		{
@@ -95,12 +95,12 @@ void UVSCRemoteCallObject::Server_PasteSettings_Implementation(AFGWheeledVehicle
 		}
 		Identifier->SetFuelTypeDescriptor(FuelClass);
 	}
-	UE_LOG(LogVehicleSettingsCopy, Log, TEXT("Paste by %s onto %s: %d of %d stops kept, fuel %s, %d moved. %s"), *PlayerName, *Identifier->GetVehicleName().ToString(),
+	UE_LOG(LogTruckUtilities, Log, TEXT("Paste by %s onto %s: %d of %d stops kept, fuel %s, %d moved. %s"), *PlayerName, *Identifier->GetVehicleName().ToString(),
 		Kept, Route.Num(), *GetNameSafe(FuelClass), FuelAdded, *FuelText.ToString());
 	Client_Notify(FText::Format(LOCTEXT("PasteResult", "{0} {1}"), RouteText, FuelText));
 }
 
-void UVSCRemoteCallObject::Client_Notify_Implementation(const FText& Message)
+void UTURemoteCallObject::Client_Notify_Implementation(const FText& Message)
 {
 	ShowNotification(GetOwnerPlayerController(), Message);
 }

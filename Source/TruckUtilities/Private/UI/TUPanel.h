@@ -2,14 +2,14 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
-#include "VSCPanel.generated.h"
+#include "TUPanel.generated.h"
 
 class AFGWheeledVehicleIdentifier;
 class UHorizontalBox;
 
 // "Copy" and "Paste" buttons added to the header of the vanilla vehicle route tab (BPW_VehiclePathManager).
 UCLASS()
-class UVSCPanel : public UUserWidget
+class UTUPanel : public UUserWidget
 {
 	GENERATED_BODY()
 
