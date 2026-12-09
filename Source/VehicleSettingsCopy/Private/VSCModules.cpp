@@ -1,4 +1,5 @@
 #include "VSCModules.h"
+#include "VSCChatCommand.h"
 #include "VSCRemoteCallObject.h"
 #include "UI/VSCUIHooks.h"
 

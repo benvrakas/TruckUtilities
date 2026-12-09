@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Module/GameInstanceModule.h"
+#include "Module/GameWorldModule.h"
 #include "VSCModules.generated.h"
 
 class UWidgetBlueprintHookData;
