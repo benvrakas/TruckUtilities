@@ -10,7 +10,7 @@ TruckUtilities
 
 # SHORT DESCRIPTION
 
-Copy and paste a truck's, tractor's or explorer's timetable stops and fuel onto other vehicles. Pasting fills the fuel slot from your inventory.
+Copy and paste a truck's, tractor's or explorer's timetable stops and fuel onto other vehicles, and refuel every vehicle with /refuel. Fuel comes from your inventory.
 
 # FULL DESCRIPTION
 

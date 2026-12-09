@@ -1,3 +1,7 @@
+# 1.0.3
+
+- **Renamed from Vehicle Settings Copy to Truck Utilities** (mod reference `TruckUtilities`), since it now does more than copy settings. Remove Vehicle Settings Copy when installing it; features are unchanged.
+
 # 1.0.2
 
 - New chat command `/refuel <fuel>`, for example `/refuel Coal`: tops up the fuel slot of every truck, tractor and explorer in the world from your inventory, until you run out.
