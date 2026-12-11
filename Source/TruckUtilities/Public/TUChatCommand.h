@@ -4,7 +4,7 @@
 #include "Command/ChatCommandInstance.h"
 #include "TUChatCommand.generated.h"
 
-// /refuel <fuel>: fills the fuel slot of every truck, tractor and explorer in the world with the named fuel, taking it from the player's inventory.
+// /trk refuel <fuel>: fills the fuel slot of every truck, tractor and explorer in the world with the named fuel, taking it from the player's inventory.
 UCLASS()
 class TRUCKUTILITIES_API ATUChatCommand : public AChatCommandInstance
 {

@@ -10,7 +10,7 @@ TruckUtilities
 
 # SHORT DESCRIPTION
 
-Copy and paste a truck's, tractor's or explorer's stops and fuel onto other vehicles, and refuel them all with /refuel.
+Copy and paste a truck's, tractor's or explorer's stops and fuel onto other vehicles, and refuel them all with /trk refuel.
 
 # FULL DESCRIPTION
 

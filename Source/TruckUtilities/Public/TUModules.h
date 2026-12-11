@@ -23,7 +23,7 @@ private:
 	TArray<TObjectPtr<UWidgetBlueprintHookData>> mWidgetHooks;
 };
 
-// Truck Utilities's root game world module; registers the /refuel chat command.
+// Truck Utilities's root game world module; registers the /trk refuel chat command.
 UCLASS()
 class TRUCKUTILITIES_API UTUGameWorldModule : public UGameWorldModule
 {

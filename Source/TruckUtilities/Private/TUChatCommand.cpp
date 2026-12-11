@@ -54,14 +54,19 @@ namespace
 
 ATUChatCommand::ATUChatCommand()
 {
-	CommandName = TEXT("refuel");
-	MinNumberOfArguments = 1;
+	CommandName = TEXT("trk");
+	MinNumberOfArguments = 2;
 	bOnlyUsableByPlayer = true;
-	Usage = NSLOCTEXT("TruckUtilities", "RefuelUsage", "/refuel <fuel name>   (fills every truck, tractor and explorer's fuel slot from your inventory; e.g. /refuel Coal)");
+	Usage = NSLOCTEXT("TruckUtilities", "RefuelUsage", "/trk refuel <fuel name>   (fills every truck, tractor and explorer's fuel slot from your inventory; e.g. /trk refuel Coal)");
 }
 
 EExecutionStatus ATUChatCommand::ExecuteCommand_Implementation(UCommandSender* Sender, const TArray<FString>& Arguments, const FString& Label)
 {
+	if (!Arguments[0].Equals(TEXT("refuel"), ESearchCase::IgnoreCase))
+	{
+		Sender->SendChatMessage(FString::Printf(TEXT("Unknown /trk command \"%s\". Usage: %s"), *Arguments[0], *Usage.ToString()), FLinearColor::Red);
+		return EExecutionStatus::BAD_ARGUMENTS;
+	}
 	AFGPlayerController* Controller = Sender ? Sender->GetPlayer() : nullptr;
 	const AFGCharacterPlayer* Player = Controller ? Cast<AFGCharacterPlayer>(Controller->GetControlledCharacter()) : nullptr;
 	UFGInventoryComponent* Inventory = Player ? Player->GetInventory() : nullptr;
@@ -71,7 +76,7 @@ EExecutionStatus ATUChatCommand::ExecuteCommand_Implementation(UCommandSender* S
 		Sender->SendChatMessage(TEXT("Refuel: no player inventory to take fuel from."), FLinearColor::Red);
 		return EExecutionStatus::UNCOMPLETED;
 	}
-	const FString Query = FString::Join(Arguments, TEXT(" "));
+	const FString Query = FString::Join(TArray<FString>(Arguments.GetData() + 1, Arguments.Num() - 1), TEXT(" "));
 	TArray<FString> Ambiguous;
 	const TSubclassOf<UFGItemDescriptor> FuelClass = FindItemByName(Inventory, Query, Ambiguous);
 	if (!FuelClass)
@@ -108,7 +113,7 @@ EExecutionStatus ATUChatCommand::ExecuteCommand_Implementation(UCommandSender* S
 		Items += Added;
 	}
 	const FString Name = UFGItemDescriptor::GetItemName(FuelClass).ToString();
-	UE_LOG(LogTruckUtilities, Log, TEXT("/refuel %s: %d vehicles, %d refuelled with %d items, %d already full, %d can't use it, out of fuel %d"),
+	UE_LOG(LogTruckUtilities, Log, TEXT("/trk refuel %s: %d vehicles, %d refuelled with %d items, %d already full, %d can't use it, out of fuel %d"),
 		*Name, Total, Refuelled, Items, AlreadyFull, Refused, bOutOfFuel);
 	Sender->SendChatMessage(FString::Printf(TEXT("Refuel with %s: %d of %d vehicles refuelled (%d items used), %d already full%s%s."), *Name, Refuelled, Total, Items, AlreadyFull,
 		Refused > 0 ? *FString::Printf(TEXT(", %d can't use it"), Refused) : TEXT(""),

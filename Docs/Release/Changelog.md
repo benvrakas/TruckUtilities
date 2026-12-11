@@ -1,3 +1,7 @@
+# 1.0.4
+
+- The chat command is now `/trk refuel <fuel>` (was `/refuel <fuel>`), so it no longer clashes with other mods' commands.
+
 # 1.0.3
 
 - **Renamed from Vehicle Settings Copy to Truck Utilities** (mod reference `TruckUtilities`), since it now does more than copy settings. Remove Vehicle Settings Copy when installing it; features are unchanged.

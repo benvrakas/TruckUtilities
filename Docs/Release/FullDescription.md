@@ -22,7 +22,7 @@ pasted onto a tractor on a separate road, for example).
 
 ### Refuel everything
 
-The chat command `/refuel <fuel>` (for example `/refuel Coal`) fills the fuel slot of every truck, tractor and explorer in
+The chat command `/trk refuel <fuel>` (for example `/trk refuel Coal`) fills the fuel slot of every truck, tractor and explorer in
 the world with that fuel, taking it from your inventory until you run out. The fuel name is matched against what you
 carry.
 
